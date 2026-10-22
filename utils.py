@@ -1,4 +1,6 @@
 from __future__ import annotations
+import ctypes
+import gc
 import pytz
 from datetime import datetime, date, timedelta
 from typing import List
@@ -8,6 +10,15 @@ import config
 def get_korea_now() -> datetime:
     tz = pytz.timezone(config.KOREA_TZ)
     return datetime.now(tz)
+
+
+def release_memory() -> None:
+    # 브리핑 한 번에 쓴 메모리를 운영체제에 돌려준다. malloc_trim은 리눅스(glibc)에만 있다.
+    gc.collect()
+    try:
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except (OSError, AttributeError):
+        pass
 
 
 def get_weekday_theme(dt: datetime | date) -> str:

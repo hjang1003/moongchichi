@@ -23,6 +23,7 @@ async def cmd_briefing(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
     except Exception as e:
         logger.error("Unhandled error in create_and_send_briefing: %s", e)
         success = False
+    utils.release_memory()
     if not success:
         await update.message.reply_text("일시적인 오류가 발생했어요 😥 잠시 후 다시 시도해 주세요!")
 

@@ -255,6 +255,8 @@ async def _send_daily_briefing(context) -> None:
             stage="일일 브리핑 실행 중 예외",
             error_msg=f"{type(e).__name__}: {e}",
         )
+    finally:
+        utils.release_memory()
 
 
 async def _check_monthly_summary(context) -> None:
